@@ -1,5 +1,6 @@
 // ═══════════════════════════════════════════════════════════════
-// 건물 지킴이 · app.js  v1 (2026-12-30)
+// 건물 지킴이 · app.js  v3 (2026-12-31)
+// v3: 설정 서랍이 왼쪽 아래에 비쳐 보이며 뜨던 것을 고침 (오른쪽에서 반듯하게 열림). 이름이 겹친 꾸밈 이름을 바꿈.
 // v1: 첫 판. 구글 로그인, 등급 네 단계(수퍼관리자 · 관리자 · 선생님 · 부서담당자) + 공용 PC,
 //     재실 확인(건물 그림, 있을 곳 고르기, 나간 것 확인, 마지막 퇴근), 관리자 모드.
 //     평면도는 이 저장소에 두지 않고, 로그인한 사람만 Firebase에서 받는다.
@@ -8,7 +9,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithCredential, signOut, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, onSnapshot, query, orderBy, limit, getDocs, writeBatch, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
-const VERSION = 'v1';
+const VERSION = 'v3';
 const SUPER = 'artist4rhythm@gmail.com';
 const app = initializeApp({
   apiKey: 'AIzaSyAuQyOfAv6t0dY1oXH_RyiR9lHWcT1nuhY',
@@ -425,7 +426,7 @@ ${late.map(p => `<div class="row"><i class="dot late"></i><span class="grow"><b>
 }
 function vDrawer() {
   const p = S.prefs, seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${p[k] === v ? 'on' : ''}" aria-pressed="${p[k] === v}" data-act="pref" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-  return `<div class="sheet side" role="dialog" aria-label="설정"><div class="drawer"><header><h2 class="t2">설정</h2><button class="ibtn" data-act="drawer" aria-label="닫기">${ic('close')}</button></header>
+  return `<div class="sheet right" role="dialog" aria-label="설정"><div class="drawer"><header><h2 class="t2">설정</h2><button class="ibtn" data-act="drawer" aria-label="닫기">${ic('close')}</button></header>
 <div class="who"><b>${esc(S.me.name)}</b><small>${ROLE[role()] || ''}${S.me.deptId ? ' · ' + esc(deptName(S.me.deptId)) : ''} · ${esc(S.me.email)}</small></div>
 <h3>화면</h3>${seg('theme', [['light', '밝게'], ['dark', '어둡게'], ['auto', '기기 따라']])}<h3>글자 크기</h3>${seg('font', [['normal', '보통'], ['big', '크게'], ['huge', '아주 크게']])}
 ${isAdmin() ? `<button class="btn soft big" data-act="view" data-v="${S.view === 'admin' ? 'home' : 'admin'}">${ic(S.view === 'admin' ? 'apartment' : 'admin_panel_settings')}${S.view === 'admin' ? '건물 화면으로' : '관리자 모드'}</button>` : ''}
